@@ -5,7 +5,7 @@ import { useAuth } from '../lib/auth';
 import { TX_TYPE, dateTime, money, pct } from '../lib/format';
 import { Badge, Card, ErrorBox, Loading, PageHead, Stat } from '../components/ui';
 
-export const CHART_COLORS = ['#1f6feb', '#12805c', '#e8710a', '#9e3fd6', '#d6336c', '#0b8ba1', '#7a869a'];
+export const CHART_COLORS = ['#4f46e5', '#10b981', '#f97316', '#a855f7', '#ec4899', '#8b5cf6', '#94a3b8'];
 const k = (v) => (Math.abs(v) >= 1000 ? `${Math.round(v / 1000)}B` : v);
 
 function PeriodCard({ title, s }) {
@@ -44,13 +44,13 @@ export default function Dashboard() {
         <Card title="Son 30 gün: gelir ve kâr">
           <ResponsiveContainer width="100%" height={270}>
             <ComposedChart data={chart} margin={{ left: -10, right: 8 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#eef1f5" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#eef0f6" />
               <XAxis dataKey="label" tick={{ fontSize: 11 }} interval={3} />
               <YAxis tickFormatter={k} tick={{ fontSize: 11 }} />
               <Tooltip formatter={(v) => money(v)} />
               <Legend />
-              <Bar isAnimationActive={false} dataKey="revenue" name="Gelir" fill="#1f6feb" radius={[3, 3, 0, 0]} />
-              <Line isAnimationActive={false} dataKey="profit" name="Kâr" stroke="#12805c" strokeWidth={2} dot={false} />
+              <Bar isAnimationActive={false} dataKey="revenue" name="Gelir" fill="#4f46e5" radius={[3, 3, 0, 0]} />
+              <Line isAnimationActive={false} dataKey="profit" name="Kâr" stroke="#10b981" strokeWidth={2} dot={false} />
             </ComposedChart>
           </ResponsiveContainer>
         </Card>
@@ -81,7 +81,7 @@ export default function Dashboard() {
                 <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11 }} />
                 <YAxis type="category" dataKey="name" width={130} tick={{ fontSize: 11 }} />
                 <Tooltip />
-                <Bar isAnimationActive={false} dataKey="count" name="Adet" fill="#0b8ba1" radius={[0, 3, 3, 0]} />
+                <Bar isAnimationActive={false} dataKey="count" name="Adet" fill="#8b5cf6" radius={[0, 3, 3, 0]} />
               </BarChart>
             </ResponsiveContainer>
           ) : <div className="empty">Bu ay satış yok</div>}

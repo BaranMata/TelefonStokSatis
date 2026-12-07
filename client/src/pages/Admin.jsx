@@ -28,11 +28,11 @@ export function AdminOverview() {
         <Card title="Son 30 gün platform işlem hacmi">
           <ResponsiveContainer width="100%" height={240}>
             <BarChart data={data.dailyActivity.map((d) => ({ ...d, label: d.day.slice(8, 10) + '.' + d.day.slice(5, 7) }))} margin={{ left: -20 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#eef1f5" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#eef0f6" />
               <XAxis dataKey="label" tick={{ fontSize: 11 }} />
               <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
               <Tooltip />
-              <Bar isAnimationActive={false} dataKey="count" name="İşlem" fill="#1f6feb" radius={[3, 3, 0, 0]} />
+              <Bar isAnimationActive={false} dataKey="count" name="İşlem" fill="#4f46e5" radius={[3, 3, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </Card>

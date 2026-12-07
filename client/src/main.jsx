@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom';
 import { AuthProvider } from './lib/auth';
 import { ToastProvider } from './components/ui';
 import App from './App';
+import '@fontsource-variable/inter';
 import './styles.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(

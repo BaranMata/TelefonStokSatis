@@ -49,14 +49,14 @@ function PeriodTab({ query }) {
         <div className="card-body">
           <ResponsiveContainer width="100%" height={260}>
             <BarChart data={chart} margin={{ left: -10 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#eef1f5" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#eef0f6" />
               <XAxis dataKey="period" tick={{ fontSize: 11 }} />
               <YAxis tickFormatter={k} tick={{ fontSize: 11 }} />
               <Tooltip formatter={(v) => money(v)} />
               <Legend />
-              <Bar isAnimationActive={false} dataKey="purchase_total" name="Alış" fill="#7a869a" />
-              <Bar isAnimationActive={false} dataKey="revenue" name="Gelir" fill="#1f6feb" />
-              <Bar isAnimationActive={false} dataKey="profit" name="Kâr" fill="#12805c" />
+              <Bar isAnimationActive={false} dataKey="purchase_total" name="Alış" fill="#c7cbe0" />
+              <Bar isAnimationActive={false} dataKey="revenue" name="Gelir" fill="#4f46e5" />
+              <Bar isAnimationActive={false} dataKey="profit" name="Kâr" fill="#10b981" />
             </BarChart>
           </ResponsiveContainer>
         </div>

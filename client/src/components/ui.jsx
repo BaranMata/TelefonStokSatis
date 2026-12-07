@@ -52,7 +52,7 @@ export const Card = ({ title, actions, children, className = '', bodyClass = 'ca
 
 export const Stat = ({ label, value, hint, icon }) => (
   <div className="card stat">
-    <div className="label">{icon && <Icon name={icon} size={15} />}{label}</div>
+    <div className="label">{icon && <span className="stat-icon"><Icon name={icon} /></span>}{label}</div>
     <div className="value">{value}</div>
     {hint && <div className="hint">{hint}</div>}
   </div>

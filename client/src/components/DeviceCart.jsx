@@ -50,7 +50,7 @@ export default function DeviceCart({ items, setItems }) {
         </div>
       </div>
       <div className="table-wrap">
-        <table>
+        <table className="form-table">
           <thead><tr><th>Cihaz</th><th>IMEI</th><th>Durum</th><th className="num">Maliyet</th><th className="num">Satış fiyatı ₺</th><th className="num">Kâr</th><th></th></tr></thead>
           <tbody>
             {items.map((it, i) => {

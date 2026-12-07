@@ -116,7 +116,7 @@ async function main() {
   }
 
   const t1 = createTenant('Yıldız İletişim', 'yildiz-iletisim', { tax_no: '9876543210', phone: '0454 000 00 01', email: 'info@yildiziletisim.example', address: 'Merkez, Giresun', since: 120 });
-  const t1Admin = createUser(t1, 'yonetici@yildiz.example', 'Kerem Yıldız', 'tenant_admin');
+  const t1Admin = createUser(t1, 'yonetici@yildiz.example', 'Baran Asar', 'tenant_admin');
   const t1Sales = createUser(t1, 'satis@yildiz.example', 'Elif Aydın', 'user', [...DEFAULT_USER_PERMISSIONS, 'trade.create', 'supplier.manage', 'report.export']);
   const t1Depot = createUser(t1, 'depo@yildiz.example', 'Murat Koç', 'user', ['stock.view', 'stock.count']);
   subscription.activate(t1, planId.profesyonel, 'monthly');

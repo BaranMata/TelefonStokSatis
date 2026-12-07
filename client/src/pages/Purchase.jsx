@@ -86,7 +86,7 @@ export default function Purchase() {
         </Card>
 
         <Card title={`Cihazlar (${rows.length})`} actions={<button type="button" className="btn sm" onClick={() => setRows([...rows, emptyRow()])}><Icon name="plus" />Satır ekle</button>} bodyClass="table-wrap">
-          <table>
+          <table className="form-table">
             <thead><tr><th>Marka *</th><th>Model *</th><th>Hafıza</th><th>Renk</th><th>IMEI *</th><th>Seri no</th><th>Kondisyon</th><th>Maliyet ₺ *</th><th>Etiket ₺</th><th></th></tr></thead>
             <tbody>
               {rows.map((r, i) => {
@@ -95,7 +95,7 @@ export default function Purchase() {
                   <tr key={i}>
                     <td><input required value={r.brand} onChange={(e) => setRow(i, 'brand', e.target.value)} style={{ minWidth: 90 }} /></td>
                     <td><input required value={r.model} onChange={(e) => setRow(i, 'model', e.target.value)} style={{ minWidth: 120 }} /></td>
-                    <td><input value={r.storage} onChange={(e) => setRow(i, 'storage', e.target.value)} style={{ minWidth: 70 }} /></td>
+                    <td><input value={r.storage} onChange={(e) => setRow(i, 'storage', e.target.value)} style={{ minWidth: 88 }} /></td>
                     <td><input value={r.color} onChange={(e) => setRow(i, 'color', e.target.value)} style={{ minWidth: 80 }} /></td>
                     <td>
                       <input required className="mono" maxLength={15} value={r.imei} onChange={(e) => setRow(i, 'imei', e.target.value.replace(/\D/g, ''))} style={{ minWidth: 140, borderColor: bad ? 'var(--danger)' : undefined }} />
