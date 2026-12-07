@@ -115,10 +115,10 @@ async function main() {
     }
   }
 
-  const t1 = createTenant('Yıldız İletişim', 'yildiz-iletisim', { tax_no: '9876543210', phone: '0454 000 00 01', email: 'info@yildiziletisim.example', address: 'Merkez, Giresun', since: 120 });
-  const t1Admin = createUser(t1, 'yonetici@yildiz.example', 'Baran Asar', 'tenant_admin');
-  const t1Sales = createUser(t1, 'satis@yildiz.example', 'Elif Aydın', 'user', [...DEFAULT_USER_PERMISSIONS, 'trade.create', 'supplier.manage', 'report.export']);
-  const t1Depot = createUser(t1, 'depo@yildiz.example', 'Murat Koç', 'user', ['stock.view', 'stock.count']);
+  const t1 = createTenant('BRN İletişim', 'brn-iletisim', { tax_no: '9876543210', phone: '0454 000 00 01', email: 'info@brniletisim.example', address: 'Merkez, Giresun', since: 120 });
+  const t1Admin = createUser(t1, 'yonetici@brn.example', 'Baran Asar', 'tenant_admin');
+  const t1Sales = createUser(t1, 'satis@brn.example', 'Elif Aydın', 'user', [...DEFAULT_USER_PERMISSIONS, 'trade.create', 'supplier.manage', 'report.export']);
+  const t1Depot = createUser(t1, 'depo@brn.example', 'Murat Koç', 'user', ['stock.view', 'stock.count']);
   subscription.activate(t1, planId.profesyonel, 'monthly');
   payHistory(t1, 'profesyonel', 'monthly', [3, 2, 1, 0]);
   const t1Sub = db.one("SELECT id FROM subscriptions WHERE tenant_id = ? AND status = 'active'", t1).id;
@@ -238,7 +238,7 @@ async function main() {
 
   // Bekleyen bir personel daveti ve örnek denetim kayıtları
   db.run(
-    "INSERT INTO invitations (tenant_id, email, full_name, role, permissions, token_hash, expires_at, created_by, created_at) VALUES (?, 'yeni.personel@yildiz.example', 'Gizem Şahin', 'user', ?, 'seed-invite-not-usable', ?, ?, ?)",
+    "INSERT INTO invitations (tenant_id, email, full_name, role, permissions, token_hash, expires_at, created_by, created_at) VALUES (?, 'yeni.personel@brn.example', 'Gizem Şahin', 'user', ?, 'seed-invite-not-usable', ?, ?, ?)",
     t1, JSON.stringify(DEFAULT_USER_PERMISSIONS), addDays(clockNow(), 5), t1Admin, dateAt(2),
   );
   const auditRows = [
@@ -259,9 +259,9 @@ async function main() {
   console.log(`
 Giriş bilgileri (tüm işletme kullanıcılarının şifresi: Demo1234)
   Süper Admin      : admin@telefonsaas.local   / Admin1234
-  İşletme Admini   : yonetici@yildiz.example    (Yıldız İletişim, Profesyonel plan)
-  Kullanıcı (satış): satis@yildiz.example
-  Kullanıcı (depo) : depo@yildiz.example        (yalnızca stok görüntüleme + sayım)
+  İşletme Admini   : yonetici@brn.example    (BRN İletişim, Profesyonel plan)
+  Kullanıcı (satış): satis@brn.example
+  Kullanıcı (depo) : depo@brn.example        (yalnızca stok görüntüleme + sayım)
   İkinci işletme   : yonetici@karadeniz.example (Başlangıç plan: takas/dışa aktarma yok)
   Deneme sürümü    : yonetici@doga.example      (deneme süresi 3 gün içinde bitiyor)
   Askıdaki işletme : yonetici@eskicarsi.example (giriş engellenir)`);

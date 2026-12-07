@@ -59,9 +59,9 @@ Arayüz http://localhost:5173 adresinde açılır; `/api` istekleri 3000 portuna
 | Rol | E-posta | Not |
 |---|---|---|
 | Süper Admin | `admin@telefonsaas.local` (şifre `Admin1234`) | Platform yönetimi |
-| İşletme Admini | `yonetici@yildiz.example` | Yıldız İletişim, Profesyonel plan, ~90 günlük işlem geçmişi |
-| Kullanıcı (satış) | `satis@yildiz.example` | Stok, alış, satış, takas, müşteri, rapor yetkileri |
-| Kullanıcı (depo) | `depo@yildiz.example` | Yalnızca stok görüntüleme ve sayım |
+| İşletme Admini | `yonetici@brn.example` | BRN İletişim, Profesyonel plan, ~60 günlük işlem geçmişi |
+| Kullanıcı (satış) | `satis@brn.example` | Stok, alış, satış, takas, müşteri, rapor yetkileri |
+| Kullanıcı (depo) | `depo@brn.example` | Yalnızca stok görüntüleme ve sayım |
 | İşletme Admini | `yonetici@karadeniz.example` | Başlangıç plan: takas, dışa aktarma ve sayım modülü yok; kullanıcı limiti dolu |
 | İşletme Admini | `yonetici@doga.example` | Ücretsiz deneme, 3 gün kaldı (uyarı bandı) |
 | İşletme Admini | `yonetici@eskicarsi.example` | Askıya alınmış işletme: giriş engellenir |

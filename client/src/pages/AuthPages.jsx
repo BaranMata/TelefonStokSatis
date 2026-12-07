@@ -31,9 +31,9 @@ function AuthShell({ children }) {
 
 const DEMO = [
   ['admin@telefonsaas.local', 'Admin1234', 'super_admin', 'Platform'],
-  ['yonetici@yildiz.example', 'Demo1234', 'tenant_admin', 'Yıldız İletişim'],
-  ['satis@yildiz.example', 'Demo1234', 'user', 'Yıldız İletişim · satış'],
-  ['depo@yildiz.example', 'Demo1234', 'user', 'Yıldız İletişim · depo'],
+  ['yonetici@brn.example', 'Demo1234', 'tenant_admin', 'BRN İletişim'],
+  ['satis@brn.example', 'Demo1234', 'user', 'BRN İletişim · satış'],
+  ['depo@brn.example', 'Demo1234', 'user', 'BRN İletişim · depo'],
 ];
 
 export function Login() {

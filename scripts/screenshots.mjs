@@ -82,7 +82,7 @@ try {
 
   // ------------------------------------------------------------ İşletme Admini
   p = await newPage();
-  await login(p, 'yonetici@yildiz.example');
+  await login(p, 'yonetici@brn.example');
   const sold = (await api(p, 'GET', '/devices?status=sold&pageSize=1')).body.items[0];
   const inStock = (await api(p, 'GET', '/devices?status=in_stock&pageSize=12')).body.items;
   await shot(p, '02-panel', '/');
@@ -133,11 +133,11 @@ try {
 
   // ------------------------------------------------------------ Kullanıcı rolleri
   p = await newPage();
-  await login(p, 'satis@yildiz.example');
+  await login(p, 'satis@brn.example');
   await shot(p, '21-kullanici-satis-paneli', '/', { full: false });
   await shot(p, '22-kullanici-profil-yetkiler', '/profil', { full: false });
   p = await newPage();
-  await login(p, 'depo@yildiz.example');
+  await login(p, 'depo@brn.example');
   await shot(p, '23-kullanici-depo-kisitli-menu', '/stok', { full: false });
 
   // ------------------------------------------------------------ Süper Admin
@@ -168,7 +168,7 @@ try {
 
   // ------------------------------------------------------------ Mobil görünüm
   p = await newPage(390, 844, true);
-  await login(p, 'yonetici@yildiz.example');
+  await login(p, 'yonetici@brn.example');
   await shot(p, '33-mobil-panel', '/', { full: false });
   await shot(p, '34-mobil-stok', '/stok', { full: false });
   await shot(p, '35-mobil-menu', '/stok', { full: false, before: async (pg) => { await pg.click('.menu-btn'); await sleep(400); } });
